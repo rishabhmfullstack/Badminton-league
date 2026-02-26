@@ -1,5 +1,5 @@
 class PlayersController < LeagueController
-  before_action :set_player, only: [:destroy]
+  before_action :set_player, only: [ :destroy ]
 
   def index
     @players = current_user.players.by_name

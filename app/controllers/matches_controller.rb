@@ -1,6 +1,6 @@
 class MatchesController < LeagueController
-  before_action :set_match, only: [:show, :edit, :update, :destroy]
-  before_action :set_players, only: [:new, :create, :edit, :update]
+  before_action :set_match, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_players, only: [ :new, :create, :edit, :update ]
 
   def index
     @matches = current_user.matches.includes(:winner, :loser).recent
