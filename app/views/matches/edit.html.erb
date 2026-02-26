@@ -1,0 +1,21 @@
+<div class="page-header">
+  <h2><%= t("league.pages.match_edit.title") %></h2>
+  <p><%= t("league.pages.match_edit.subtitle") %></p>
+</div>
+<div class="card form-card">
+  <%= form_with model: @match, url: match_path(@match), method: :patch, local: true do |f| %>
+    <%= render "shared/form_errors", object: @match %>
+    <p>
+      <%= f.label :winner_id, t("league.pages.matches.winner") %>
+      <%= f.collection_select :winner_id, @players, :id, :name, { include_blank: t("league.pages.match_new.select_winner", default: "Select winner") }, required: true %>
+    </p>
+    <p>
+      <%= f.label :loser_id, t("league.pages.matches.loser") %>
+      <%= f.collection_select :loser_id, @players, :id, :name, { include_blank: t("league.pages.match_new.select_loser", default: "Select loser") }, required: true %>
+    </p>
+    <div class="form-actions">
+      <%= f.submit t("league.pages.match_edit.submit") %>
+      <%= link_to t("league.pages.match_edit.cancel"), match_path(@match), class: "back-link" %>
+    </div>
+  <% end %>
+</div>

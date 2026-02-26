@@ -1,0 +1,21 @@
+<div class="page-header">
+  <h2><%= t("league.pages.match_show.title") %></h2>
+  <p><%= t("league.pages.match_show.subtitle") %></p>
+</div>
+<div class="card match-detail-card">
+  <div class="match-detail-row match-winner">
+    <span class="match-label"><%= t("league.pages.matches.winner") %></span>
+    <span class="match-player"><%= @match.winner.name %></span>
+  </div>
+  <div class="match-vs">vs</div>
+  <div class="match-detail-row match-loser">
+    <span class="match-label"><%= t("league.pages.matches.loser") %></span>
+    <span class="match-player"><%= @match.loser.name %></span>
+  </div>
+  <p class="match-date"><%= format_date(@match.created_at) %></p>
+  <div class="match-actions">
+    <%= link_to t("league.pages.match_show.edit_match"), edit_match_path(@match), class: "btn" %>
+    <%= button_to t("league.pages.match_show.delete_match"), match_path(@match), method: :delete, data: { turbo_confirm: t("league.pages.match_show.delete_confirm") }, class: "btn btn-danger" %>
+    <%= link_to "← #{t('league.pages.match_show.back')}", matches_path, class: "back-link" %>
+  </div>
+</div>

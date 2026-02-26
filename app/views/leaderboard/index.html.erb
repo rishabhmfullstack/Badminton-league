@@ -1,0 +1,36 @@
+<div class="page-header">
+  <h2><%= t("league.pages.leaderboard.title") %></h2>
+  <p><%= t("league.pages.leaderboard.subtitle") %></p>
+</div>
+
+<% if @leaderboard.any? %>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th><%= t("activerecord.models.player") %></th>
+            <th>Wins</th>
+            <th>Losses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @leaderboard.each_with_index do |entry, index| %>
+            <tr>
+              <td class="rank-cell"><%= index + 1 %></td>
+              <td><%= entry[:player].name %></td>
+              <td><%= entry[:wins] %></td>
+              <td><%= entry[:losses] %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% else %>
+  <div class="card empty-state">
+    <p><%= t("league.pages.leaderboard.no_players") %></p>
+    <%= link_to t("league.pages.leaderboard.add_player"), new_player_path, class: "btn" %>
+  </div>
+<% end %>

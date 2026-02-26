@@ -1,0 +1,45 @@
+<div class="page-header">
+  <h2><%= t("league.pages.matches.title") %></h2>
+  <p><%= t("league.pages.matches.subtitle") %></p>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span></span>
+    <%= link_to t("league.pages.matches.record_new"), new_match_path, class: "btn" %>
+  </div>
+  <% if @matches.any? %>
+    <div class="table-wrap">
+      <table class="matches-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><%= t("league.pages.matches.winner") %></th>
+            <th><%= t("league.pages.matches.loser") %></th>
+            <th><%= t("league.pages.matches.date") %></th>
+            <th><%= t("league.pages.matches.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @matches.each_with_index do |match, index| %>
+            <tr>
+              <td class="match-num"><%= index + 1 %></td>
+              <td><%= match.winner.name %></td>
+              <td><%= match.loser.name %></td>
+              <td><%= format_date(match.created_at) %></td>
+              <td class="table-actions">
+                <%= link_to t("league.pages.matches.view"), match_path(match), class: "btn-link" %>
+                <%= link_to t("league.pages.matches.edit"), edit_match_path(match), class: "btn-link" %>
+                <%= button_to t("league.pages.matches.delete"), match_path(match), method: :delete, data: { turbo_confirm: t("league.pages.matches.delete_confirm") }, class: "btn btn-danger btn-small" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <p><%= t("league.pages.matches.no_matches") %></p>
+      <%= link_to t("league.pages.matches.record_match"), new_match_path, class: "btn" %>
+    </div>
+  <% end %>
+</div>

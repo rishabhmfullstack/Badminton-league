@@ -1,0 +1,25 @@
+<div class="page-header">
+  <h2><%= t("league.pages.players.title") %></h2>
+  <p><%= t("league.pages.players.subtitle") %></p>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span></span>
+    <%= link_to t("league.pages.players.add_player"), new_player_path, class: "btn" %>
+  </div>
+  <% if @players.any? %>
+    <ul class="player-list">
+      <% @players.each do |player| %>
+        <li>
+          <span class="player-name"><%= player.name %></span>
+          <%= button_to t("league.pages.players.remove"), player_path(player), method: :delete, data: { turbo_confirm: t("league.pages.players.remove_confirm", name: player.name) }, class: "btn btn-danger" %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="empty-state">
+      <p><%= t("league.pages.players.no_players") %></p>
+      <%= link_to t("league.pages.leaderboard.add_player"), new_player_path, class: "btn" %>
+    </div>
+  <% end %>
+</div>

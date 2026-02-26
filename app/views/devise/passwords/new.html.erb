@@ -1,0 +1,21 @@
+<div class="page-header">
+  <h2>Forgot your password?</h2>
+  <p>Enter your email and we’ll send you reset instructions.</p>
+</div>
+<div class="card form-card devise-card">
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="field">
+      <%= f.label :email %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "you@example.com" %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Send reset instructions" %>
+    </div>
+  <% end %>
+  <div class="devise-links">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>
