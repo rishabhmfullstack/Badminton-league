@@ -1,0 +1,96 @@
+en:
+  hello: "Hello world"
+  date:
+    formats:
+      league: "%b %d, %Y"
+  time:
+    formats:
+      league: "%b %d, %Y"
+
+  activerecord:
+    models:
+      player: "Player"
+      match: "Match"
+    attributes:
+      player:
+        name: "Name"
+      match:
+        winner_id: "Winner"
+        loser_id: "Loser"
+        winner: "Winner"
+        loser: "Loser"
+  league:
+    app_name: "Badminton League"
+    flash:
+      saved: "Saved."
+      player_created: "Player added successfully."
+      player_destroyed: "Player removed successfully."
+      match_created: "Match result recorded successfully."
+      match_updated: "Match result updated successfully."
+      match_destroyed: "Match removed from history."
+    validations:
+      match_same_player: "Winner and loser must be different players."
+      winner_must_be_your_player: "must be one of your players"
+      loser_must_be_your_player: "must be one of your players"
+    nav:
+      leaderboard: "Leaderboard"
+      players: "Players"
+      record_match: "Record match"
+      match_history: "Match history"
+      sign_out: "Sign out"
+      sign_in: "Sign in"
+      sign_up: "Sign up"
+    pages:
+      leaderboard:
+        title: "Leaderboard"
+        subtitle: "Ranking by most wins."
+        no_players: "No players yet."
+        add_player: "Add a player"
+      players:
+        title: "Players"
+        subtitle: "Manage your league players."
+        add_player: "Add player"
+        no_players: "No players yet."
+        remove: "Remove"
+        remove_confirm: "Remove %{name}? This will also delete their match history."
+      player_new:
+        title: "Add player"
+        subtitle: "Add a new player to your league."
+        name_placeholder: "Player name"
+        submit: "Add player"
+        back: "Back to players"
+      matches:
+        title: "Match history"
+        subtitle: "All recorded match results."
+        record_new: "Record new match"
+        no_matches: "No matches recorded yet."
+        record_match: "Record a match"
+        winner: "Winner"
+        loser: "Loser"
+        date: "Date"
+        actions: "Actions"
+        view: "View"
+        edit: "Edit"
+        delete: "Delete"
+        delete_confirm: "Remove this match? Leaderboard will update."
+      match_new:
+        title: "Record match result"
+        subtitle: "Record who won and who lost."
+        submit: "Record match"
+        back: "Back to match history"
+        select_winner: "Select winner"
+        select_loser: "Select loser"
+        need_two_players: "You need at least two players to record a match."
+        add_players: "Add players"
+      match_show:
+        title: "Match details"
+        subtitle: "Who won and who lost this match."
+        edit_match: "Edit match"
+        delete_match: "Delete match"
+        delete_confirm: "Remove this match from history? Leaderboard will update."
+        back: "Back to match history"
+      match_edit:
+        title: "Edit match result"
+        subtitle: "Change who won and who lost."
+        submit: "Update match"
+        cancel: "Cancel"
